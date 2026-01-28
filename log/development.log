@@ -1,0 +1,1240 @@
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='Productivity'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='Productivity'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Productivity'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-01-28 07:29:07.899039', '2026-01-28 07:29:07.899041') RETURNING "key" /*application='Productivity'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Productivity'*/[0m
+Migrating to CreateProjects (20260128072823)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Productivity'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "projects" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "description" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='Productivity'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260128072823') RETURNING "version" /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Productivity'*/[0m
+Migrating to CreateTasks (20260128072834)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Productivity'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE TABLE "tasks" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "title" varchar NOT NULL, "task_type" integer DEFAULT 0 NOT NULL, "date" date NOT NULL, "completed" boolean DEFAULT 0 NOT NULL, "project_id" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_02e851e3b7"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+) /*application='Productivity'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_tasks_on_project_id" ON "tasks" ("project_id") /*application='Productivity'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_tasks_on_date" ON "tasks" ("date") /*application='Productivity'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_tasks_on_task_type" ON "tasks" ("task_type") /*application='Productivity'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260128072834') RETURNING "version" /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Productivity'*/[0m
+  [1m[36mProject Count (2.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "projects" /*application='Productivity'*/[0m
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" /*application='Productivity'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Productivity'*/[0m
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."name" = 'Product Launch' LIMIT 1 /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mProject Create (0.1ms)[0m  [1m[32mINSERT INTO "projects" ("name", "description", "created_at", "updated_at") VALUES ('Product Launch', 'Q1 product launch tasks', '2026-01-28 07:33:55.209233', '2026-01-28 07:33:55.209233') RETURNING "id" /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."name" = 'Personal Development' LIMIT 1 /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mProject Create (0.9ms)[0m  [1m[32mINSERT INTO "projects" ("name", "description", "created_at", "updated_at") VALUES ('Personal Development', 'Learning and growth', '2026-01-28 07:33:55.212067', '2026-01-28 07:33:55.212067') RETURNING "id" /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."title" = 'Write launch email' AND "tasks"."date" = '2026-01-28' LIMIT 1 /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mTask Create (0.1ms)[0m  [1m[32mINSERT INTO "tasks" ("title", "task_type", "date", "completed", "project_id", "created_at", "updated_at") VALUES ('Write launch email', 0, '2026-01-28', 0, 1, '2026-01-28 07:33:55.225793', '2026-01-28 07:33:55.225793') RETURNING "id" /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."title" = 'Review PR feedback' AND "tasks"."date" = '2026-01-28' LIMIT 1 /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mTask Create (0.9ms)[0m  [1m[32mINSERT INTO "tasks" ("title", "task_type", "date", "completed", "project_id", "created_at", "updated_at") VALUES ('Review PR feedback', 0, '2026-01-28', 0, NULL, '2026-01-28 07:33:55.228595', '2026-01-28 07:33:55.228595') RETURNING "id" /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."title" = 'Research competitors' AND "tasks"."date" = '2026-01-28' LIMIT 1 /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mTask Create (0.7ms)[0m  [1m[32mINSERT INTO "tasks" ("title", "task_type", "date", "completed", "project_id", "created_at", "updated_at") VALUES ('Research competitors', 1, '2026-01-28', 0, 1, '2026-01-28 07:33:55.231911', '2026-01-28 07:33:55.231911') RETURNING "id" /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."title" = 'Read chapter 5' AND "tasks"."date" = '2026-01-28' LIMIT 1 /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mTask Create (0.7ms)[0m  [1m[32mINSERT INTO "tasks" ("title", "task_type", "date", "completed", "project_id", "created_at", "updated_at") VALUES ('Read chapter 5', 1, '2026-01-28', 0, 2, '2026-01-28 07:33:55.234470', '2026-01-28 07:33:55.234470') RETURNING "id" /*application='Productivity'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Productivity'*/[0m
+  [1m[36mProject Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "projects" /*application='Productivity'*/[0m
+  [1m[36mTask Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" /*application='Productivity'*/[0m
+Started GET "/" for ::1 at 2026-01-28 11:37:28 +0400
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Productivity'*/[0m
+Processing by DailyController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.2ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  [1m[36mProject Load (0.3ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 42.4ms | GC: 1.8ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 12.8ms | GC: 0.8ms)
+  [1m[36mTask Load (0.6ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  [1m[36mCACHE Project Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  [1m[36mProject Load (0.2ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 8.2ms | GC: 0.3ms)
+  Rendered tasks/_form.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 89.4ms | GC: 4.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 105.5ms | GC: 4.9ms)
+Completed 200 OK in 267ms (Views: 116.0ms | ActiveRecord: 6.1ms (9 queries, 2 cached) | GC: 29.8ms)
+
+
+Started GET "/projects" for ::1 at 2026-01-28 11:37:44 +0400
+Processing by ProjectsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:27
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:30
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 0 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 1 AND "tasks"."completed" = 0 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 1 AND "tasks"."completed" = 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  Rendered projects/index.html.erb within layouts/application (Duration: 13.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.8ms | GC: 0.0ms)
+Completed 200 OK in 48ms (Views: 15.0ms | ActiveRecord: 0.5ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-01-28 11:38:18 +0400
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Productivity'*/[0m
+Processing by DailyController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 10.7ms | GC: 0.7ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 3.4ms | GC: 0.1ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  [1m[36mCACHE Project Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 2.1ms | GC: 0.2ms)
+  Rendered tasks/_form.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 44.6ms | GC: 20.1ms)
+  Rendered layout layouts/application.html.erb (Duration: 51.7ms | GC: 20.8ms)
+Completed 200 OK in 118ms (Views: 56.4ms | ActiveRecord: 3.7ms (9 queries, 2 cached) | GC: 27.8ms)
+
+
+Started GET "/" for ::1 at 2026-01-28 11:38:34 +0400
+Processing by DailyController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 8.9ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.4ms | GC: 0.0ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  [1m[36mCACHE Project Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 1.9ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 15.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 16.2ms | GC: 0.0ms)
+Completed 200 OK in 45ms (Views: 16.0ms | ActiveRecord: 0.4ms (9 queries, 2 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-01-28 11:38:34 +0400
+Processing by DailyController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 1.9ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.3ms | GC: 0.0ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  [1m[36mCACHE Project Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 2.0ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 8.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.0ms | GC: 0.0ms)
+Completed 200 OK in 38ms (Views: 8.8ms | ActiveRecord: 0.5ms (9 queries, 2 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-01-28 11:38:39 +0400
+Processing by DailyController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 1.9ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.4ms | GC: 0.0ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  [1m[36mCACHE Project Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 1.9ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 8.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.0ms | GC: 0.0ms)
+Completed 200 OK in 37ms (Views: 8.8ms | ActiveRecord: 0.4ms (9 queries, 2 cached) | GC: 0.0ms)
+
+
+Started GET "/daily/2026-01-27" for ::1 at 2026-01-28 11:38:41 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-27"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-27' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-27' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-27' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.7ms | GC: 0.0ms)
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-27' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.2ms | GC: 0.0ms)
+Completed 200 OK in 34ms (Views: 5.1ms | ActiveRecord: 0.3ms (6 queries, 1 cached) | GC: 0.0ms)
+
+
+Started GET "/daily/2026-01-26" for ::1 at 2026-01-28 11:38:41 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-26"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-26' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-26' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-26' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 2.3ms | GC: 0.5ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-26' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.8ms | GC: 0.3ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 6.1ms | GC: 1.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.5ms | GC: 1.2ms)
+Completed 200 OK in 35ms (Views: 6.3ms | ActiveRecord: 0.3ms (6 queries, 1 cached) | GC: 1.2ms)
+
+
+Started GET "/daily/2026-01-28" for ::1 at 2026-01-28 11:38:42 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-28"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 2.0ms | GC: 0.1ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.4ms | GC: 0.2ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  [1m[36mCACHE Project Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 1.9ms | GC: 0.1ms)
+  Rendered tasks/_form.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 8.3ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.8ms | GC: 0.5ms)
+Completed 200 OK in 37ms (Views: 8.6ms | ActiveRecord: 0.4ms (9 queries, 2 cached) | GC: 0.7ms)
+
+
+Started GET "/daily/2026-01-29" for ::1 at 2026-01-28 11:38:44 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-29"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.9ms | GC: 0.2ms)
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 5.2ms | GC: 0.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.7ms | GC: 0.6ms)
+Completed 200 OK in 34ms (Views: 5.6ms | ActiveRecord: 0.3ms (6 queries, 1 cached) | GC: 0.6ms)
+
+
+Started GET "/daily/2026-01-30" for ::1 at 2026-01-28 11:38:44 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-30"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.6ms | GC: 0.0ms)
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.6ms | GC: 0.2ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 5.2ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.6ms | GC: 0.4ms)
+Completed 200 OK in 34ms (Views: 5.5ms | ActiveRecord: 0.3ms (6 queries, 1 cached) | GC: 0.4ms)
+
+
+Started GET "/daily/2026-01-31" for ::1 at 2026-01-28 11:38:46 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-31"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-31' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-31' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-31' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 2.6ms | GC: 0.3ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-31' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 6.3ms | GC: 0.3ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.7ms | GC: 0.3ms)
+Completed 200 OK in 36ms (Views: 6.6ms | ActiveRecord: 0.4ms (6 queries, 1 cached) | GC: 0.5ms)
+
+
+Started GET "/daily/2026-02-01" for ::1 at 2026-01-28 11:38:47 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-02-01"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-02-01' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-02-01' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-02-01' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.8ms | GC: 0.2ms)
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-02-01' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 5.0ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.4ms | GC: 0.4ms)
+Completed 200 OK in 34ms (Views: 5.3ms | ActiveRecord: 0.3ms (6 queries, 1 cached) | GC: 0.4ms)
+
+
+Started GET "/daily/2026-01-30" for ::1 at 2026-01-28 11:38:48 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-30"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.6ms | GC: 0.0ms)
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.2ms | GC: 0.0ms)
+Completed 200 OK in 34ms (Views: 5.1ms | ActiveRecord: 0.3ms (6 queries, 1 cached) | GC: 0.0ms)
+
+
+Started GET "/daily/2026-01-29" for ::1 at 2026-01-28 11:38:48 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-29"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.7ms | GC: 0.0ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 5.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.5ms | GC: 0.0ms)
+Completed 200 OK in 34ms (Views: 5.4ms | ActiveRecord: 0.3ms (6 queries, 1 cached) | GC: 0.0ms)
+
+
+Started GET "/daily/2026-01-28" for ::1 at 2026-01-28 11:38:48 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-28"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 2.1ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.3ms | GC: 0.0ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  [1m[36mCACHE Project Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 2.1ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 8.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.2ms | GC: 0.0ms)
+Completed 200 OK in 38ms (Views: 9.0ms | ActiveRecord: 0.4ms (9 queries, 2 cached) | GC: 0.0ms)
+
+
+Started GET "/projects" for ::1 at 2026-01-28 11:38:50 +0400
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:27
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:30
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 0 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 1 AND "tasks"."completed" = 0 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 1 AND "tasks"."completed" = 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  Rendered projects/index.html.erb within layouts/application (Duration: 7.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.5ms | GC: 0.0ms)
+Completed 200 OK in 36ms (Views: 7.7ms | ActiveRecord: 0.3ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-01-28 11:38:51 +0400
+Processing by DailyController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.8ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.2ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  [1m[36mProject Load (2.3ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 6.7ms | GC: 0.7ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.3ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 4.5ms | GC: 0.5ms)
+  [1m[36mTask Load (0.4ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  [1m[36mCACHE Project Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  [1m[36mProject Load (0.2ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 5.9ms | GC: 0.2ms)
+  Rendered tasks/_form.html.erb (Duration: 1.0ms | GC: 0.2ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 26.8ms | GC: 2.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 27.5ms | GC: 2.4ms)
+Completed 200 OK in 90ms (Views: 24.4ms | ActiveRecord: 4.0ms (9 queries, 2 cached) | GC: 2.4ms)
+
+
+Started GET "/projects" for ::1 at 2026-01-28 11:38:51 +0400
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:27
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:30
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 0 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 1 AND "tasks"."completed" = 0 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 1 AND "tasks"."completed" = 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  Rendered projects/index.html.erb within layouts/application (Duration: 4.7ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.2ms | GC: 0.4ms)
+Completed 200 OK in 34ms (Views: 5.1ms | ActiveRecord: 0.3ms (6 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/" for ::1 at 2026-01-28 11:39:00 +0400
+Processing by DailyController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 2.2ms | GC: 0.2ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.4ms | GC: 0.2ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  [1m[36mCACHE Project Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 2.0ms | GC: 0.2ms)
+  Rendered tasks/_form.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 8.7ms | GC: 0.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.2ms | GC: 0.6ms)
+Completed 200 OK in 38ms (Views: 9.0ms | ActiveRecord: 0.4ms (9 queries, 2 cached) | GC: 0.6ms)
+
+
+Started GET "/" for ::1 at 2026-01-28 11:39:00 +0400
+Processing by DailyController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 2.0ms | GC: 0.2ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:14:in `map'
+  Rendered tasks/_form.html.erb (Duration: 1.2ms | GC: 0.0ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  [1m[36mCACHE Project Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_task.html.erb:18
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 2.0ms | GC: 0.0ms)
+  Rendered tasks/_form.html.erb (Duration: 0.6ms | GC: 0.2ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 8.6ms | GC: 0.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.0ms | GC: 0.5ms)
+Completed 200 OK in 37ms (Views: 8.8ms | ActiveRecord: 0.4ms (9 queries, 2 cached) | GC: 0.5ms)
+
+
+Started GET "/projects" for ::1 at 2026-01-28 11:39:01 +0400
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:27
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:30
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 0 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 1 AND "tasks"."completed" = 0 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 1 AND "tasks"."completed" = 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  Rendered projects/index.html.erb within layouts/application (Duration: 4.3ms | GC: 0.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.9ms | GC: 0.3ms)
+Completed 200 OK in 33ms (Views: 4.8ms | ActiveRecord: 0.3ms (6 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/projects/2" for ::1 at 2026-01-28 11:39:02 +0400
+Processing by ProjectsController#show as HTML
+  Parameters: {"id"=>"2"}
+  [1m[36mProject Load (0.2ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='show',application='Productivity',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:31:in `set_project'
+  Rendering layout layouts/application.html.erb
+  Rendering projects/show.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 0 /*action='show',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:49
+  [1m[36mTask Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 0 LIMIT 1 /*action='show',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:52
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 0 ORDER BY "tasks"."date" ASC, "tasks"."created_at" ASC /*action='show',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:56
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 1 /*action='show',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:94
+  [1m[36mTask Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "tasks" WHERE "tasks"."project_id" = 2 AND "tasks"."completed" = 1 LIMIT 1 /*action='show',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:97
+  Rendered projects/show.html.erb within layouts/application (Duration: 9.2ms | GC: 0.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.9ms | GC: 0.5ms)
+Completed 200 OK in 43ms (Views: 9.4ms | ActiveRecord: 1.0ms (6 queries, 0 cached) | GC: 0.5ms)
+
+
+Started DELETE "/projects/2" for ::1 at 2026-01-28 11:39:05 +0400
+Processing by ProjectsController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "id"=>"2"}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 2 LIMIT 1 /*action='destroy',application='Productivity',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:31:in `set_project'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='destroy',application='Productivity',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:24:in `destroy'
+  [1m[36mTask Update All (0.8ms)[0m  [1m[33mUPDATE "tasks" SET "project_id" = NULL WHERE "tasks"."project_id" = 2 /*action='destroy',application='Productivity',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:24:in `destroy'
+  [1m[36mProject Destroy (0.0ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 2 /*action='destroy',application='Productivity',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:24:in `destroy'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='destroy',application='Productivity',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:24:in `destroy'
+Redirected to http://localhost:3000/projects
+Completed 302 Found in 34ms (ActiveRecord: 1.2ms (3 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/projects" for ::1 at 2026-01-28 11:39:05 +0400
+Processing by ProjectsController#index as TURBO_STREAM
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:27
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."name" ASC /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:30
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 1 AND "tasks"."completed" = 0 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  [1m[36mTask Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."project_id" = 1 AND "tasks"."completed" = 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:40
+  Rendered projects/index.html.erb within layouts/application (Duration: 3.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.4ms | GC: 0.0ms)
+Completed 200 OK in 32ms (Views: 3.4ms | ActiveRecord: 0.2ms (4 queries, 0 cached) | GC: 0.1ms)
+
+
+Started DELETE "/projects/1" for ::1 at 2026-01-28 11:39:09 +0400
+Processing by ProjectsController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "id"=>"1"}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='destroy',application='Productivity',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:31:in `set_project'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='destroy',application='Productivity',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:24:in `destroy'
+  [1m[36mTask Update All (0.5ms)[0m  [1m[33mUPDATE "tasks" SET "project_id" = NULL WHERE "tasks"."project_id" = 1 /*action='destroy',application='Productivity',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:24:in `destroy'
+  [1m[36mProject Destroy (0.0ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 1 /*action='destroy',application='Productivity',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:24:in `destroy'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='destroy',application='Productivity',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:24:in `destroy'
+Redirected to http://localhost:3000/projects
+Completed 302 Found in 31ms (ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/projects" for ::1 at 2026-01-28 11:39:10 +0400
+Processing by ProjectsController#index as TURBO_STREAM
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:27
+  Rendered projects/index.html.erb within layouts/application (Duration: 1.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.5ms | GC: 0.0ms)
+Completed 200 OK in 30ms (Views: 1.6ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-01-28 11:39:12 +0400
+Processing by DailyController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 1.6ms | GC: 0.4ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.1ms | GC: 0.4ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 1.1ms | GC: 0.3ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 7.3ms | GC: 1.1ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.8ms | GC: 1.1ms)
+Completed 200 OK in 36ms (Views: 7.8ms | ActiveRecord: 0.3ms (6 queries, 2 cached) | GC: 1.1ms)
+
+
+Started DELETE "/tasks/1" for ::1 at 2026-01-28 11:39:17 +0400
+Processing by TasksController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "id"=>"1"}
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."id" = 1 LIMIT 1 /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:49:in `set_task'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+  [1m[36mTask Destroy (0.5ms)[0m  [1m[31mDELETE FROM "tasks" WHERE "tasks"."id" = 1 /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+Redirected to http://localhost:3000/daily/2026-01-28
+Completed 302 Found in 32ms (ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/daily/2026-01-28" for ::1 at 2026-01-28 11:39:18 +0400
+Processing by DailyController#index as TURBO_STREAM
+  Parameters: {"date"=>"2026-01-28"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [1 times] (Duration: 0.9ms | GC: 0.1ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.9ms | GC: 0.1ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 0.8ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.7ms | GC: 0.1ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 5.6ms | GC: 0.3ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.0ms | GC: 0.3ms)
+Completed 200 OK in 34ms (Views: 6.0ms | ActiveRecord: 0.2ms (6 queries, 2 cached) | GC: 0.3ms)
+
+
+Started DELETE "/tasks/2" for ::1 at 2026-01-28 11:39:19 +0400
+Processing by TasksController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "id"=>"2"}
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."id" = 2 LIMIT 1 /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:49:in `set_task'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+  [1m[36mTask Destroy (0.4ms)[0m  [1m[31mDELETE FROM "tasks" WHERE "tasks"."id" = 2 /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+Redirected to http://localhost:3000/daily/2026-01-28
+Completed 302 Found in 31ms (ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/daily/2026-01-28" for ::1 at 2026-01-28 11:39:19 +0400
+Processing by DailyController#index as TURBO_STREAM
+  Parameters: {"date"=>"2026-01-28"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.1ms | GC: 0.1ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [2 times] (Duration: 0.8ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.7ms | GC: 0.1ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 5.0ms | GC: 0.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.4ms | GC: 0.2ms)
+Completed 200 OK in 33ms (Views: 5.3ms | ActiveRecord: 0.2ms (6 queries, 2 cached) | GC: 0.2ms)
+
+
+Started DELETE "/tasks/3" for ::1 at 2026-01-28 11:39:22 +0400
+Processing by TasksController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "id"=>"3"}
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."id" = 3 LIMIT 1 /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:49:in `set_task'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+  [1m[36mTask Destroy (0.5ms)[0m  [1m[31mDELETE FROM "tasks" WHERE "tasks"."id" = 3 /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+Redirected to http://localhost:3000/daily/2026-01-28
+Completed 302 Found in 31ms (ActiveRecord: 0.7ms (2 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/daily/2026-01-28" for ::1 at 2026-01-28 11:39:22 +0400
+Processing by DailyController#index as TURBO_STREAM
+  Parameters: {"date"=>"2026-01-28"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.0ms | GC: 0.0ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [1 times] (Duration: 0.5ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.7ms | GC: 0.1ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.8ms | GC: 0.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.2ms | GC: 0.2ms)
+Completed 200 OK in 33ms (Views: 5.2ms | ActiveRecord: 0.2ms (6 queries, 2 cached) | GC: 0.2ms)
+
+
+Started DELETE "/tasks/4" for ::1 at 2026-01-28 11:39:24 +0400
+Processing by TasksController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "id"=>"4"}
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."id" = 4 LIMIT 1 /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:49:in `set_task'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+  [1m[36mTask Destroy (0.5ms)[0m  [1m[31mDELETE FROM "tasks" WHERE "tasks"."id" = 4 /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='destroy',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:29:in `destroy'
+Redirected to http://localhost:3000/daily/2026-01-28
+Completed 302 Found in 31ms (ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/daily/2026-01-28" for ::1 at 2026-01-28 11:39:24 +0400
+Processing by DailyController#index as TURBO_STREAM
+  Parameters: {"date"=>"2026-01-28"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.2ms | GC: 0.2ms)
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.2ms | GC: 0.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.6ms | GC: 0.2ms)
+Completed 200 OK in 34ms (Views: 4.5ms | ActiveRecord: 0.2ms (6 queries, 2 cached) | GC: 0.4ms)
+
+
+Started GET "/projects" for ::1 at 2026-01-28 11:39:26 +0400
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:27
+  Rendered projects/index.html.erb within layouts/application (Duration: 1.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.9ms | GC: 0.0ms)
+Completed 200 OK in 30ms (Views: 2.0ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-01-28 11:39:27 +0400
+Processing by DailyController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.1ms | GC: 0.0ms)
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.4ms | GC: 0.1ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.8ms | GC: 0.1ms)
+Completed 200 OK in 33ms (Views: 4.8ms | ActiveRecord: 0.3ms (6 queries, 2 cached) | GC: 0.1ms)
+
+
+Started GET "/daily/2026-01-29" for ::1 at 2026-01-28 11:39:29 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-29"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.1ms | GC: 0.0ms)
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.6ms | GC: 0.0ms)
+Completed 200 OK in 33ms (Views: 4.6ms | ActiveRecord: 0.2ms (6 queries, 2 cached) | GC: 0.0ms)
+
+
+Started GET "/daily/2026-01-30" for ::1 at 2026-01-28 11:39:29 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-30"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.6ms | GC: 0.4ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.0ms | GC: 0.3ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 6.1ms | GC: 1.3ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.5ms | GC: 1.3ms)
+Completed 200 OK in 36ms (Views: 6.4ms | ActiveRecord: 0.3ms (6 queries, 2 cached) | GC: 1.3ms)
+
+
+Started GET "/daily/2026-01-28" for ::1 at 2026-01-28 11:39:31 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-28"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.2ms | GC: 0.1ms)
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.7ms | GC: 0.1ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.8ms | GC: 0.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.3ms | GC: 0.5ms)
+Completed 200 OK in 35ms (Views: 5.2ms | ActiveRecord: 0.3ms (6 queries, 2 cached) | GC: 0.5ms)
+
+
+Started GET "/daily/2026-01-27" for ::1 at 2026-01-28 11:39:31 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-27"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-27' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-27' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-27' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.3ms | GC: 0.1ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-27' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.8ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.2ms | GC: 0.4ms)
+Completed 200 OK in 34ms (Views: 5.1ms | ActiveRecord: 0.3ms (6 queries, 2 cached) | GC: 0.4ms)
+
+
+Started GET "/daily/2026-01-29" for ::1 at 2026-01-28 11:40:05 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-29"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.2ms | GC: 0.0ms)
+  [1m[36mTask Load (0.2ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-29' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 5.1ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.5ms | GC: 0.4ms)
+Completed 200 OK in 34ms (Views: 5.4ms | ActiveRecord: 0.4ms (6 queries, 2 cached) | GC: 0.4ms)
+
+
+Started GET "/daily/2026-01-30" for ::1 at 2026-01-28 11:40:05 +0400
+Processing by DailyController#index as HTML
+  Parameters: {"date"=>"2026-01-30"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.3ms | GC: 0.1ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-30' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.7ms | GC: 0.1ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.1ms | GC: 0.1ms)
+Completed 200 OK in 33ms (Views: 5.1ms | ActiveRecord: 0.3ms (6 queries, 2 cached) | GC: 0.1ms)
+
+
+Started GET "/projects" for ::1 at 2026-01-28 11:40:06 +0400
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:27
+  Rendered projects/index.html.erb within layouts/application (Duration: 1.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.7ms | GC: 0.0ms)
+Completed 200 OK in 30ms (Views: 1.8ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-01-28 11:40:06 +0400
+Processing by DailyController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 1.3ms | GC: 0.2ms)
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.6ms | GC: 0.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.2ms | GC: 0.4ms)
+Completed 200 OK in 34ms (Views: 5.2ms | ActiveRecord: 0.3ms (6 queries, 2 cached) | GC: 0.4ms)
+
+
+Started POST "/tasks" for ::1 at 2026-01-28 11:40:35 +0400
+Processing by TasksController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "date"=>"2026-01-28", "task_type"=>"non_negotiable", "title"=>"Build Productivity Planner", "commit"=>"Add"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: TasksController, action: create, request: #<ActionDispatch::Request:0x000000010b0f3988>, params: {"authenticity_token"=>"[FILTERED]", "date"=>"2026-01-28", "task_type"=>"non_negotiable", "title"=>"Build Productivity Planner", "commit"=>"Add", "controller"=>"tasks", "action"=>"create"} }[0m
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='create',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:7:in `create'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:12:in `create'
+  [1m[36mTask Create (0.6ms)[0m  [1m[32mINSERT INTO "tasks" ("title", "task_type", "date", "completed", "project_id", "created_at", "updated_at") VALUES ('Build Productivity Planner', 0, '2026-01-28', 0, NULL, '2026-01-28 07:40:35.819211', '2026-01-28 07:40:35.819211') RETURNING "id" /*action='create',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:12:in `create'
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:12:in `create'
+Redirected to http://localhost:3000/daily/2026-01-28
+Completed 302 Found in 33ms (ActiveRecord: 1.5ms (2 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/daily/2026-01-28" for ::1 at 2026-01-28 11:40:35 +0400
+Processing by DailyController#index as TURBO_STREAM
+  Parameters: {"date"=>"2026-01-28"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [1 times] (Duration: 0.7ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.9ms | GC: 0.1ms)
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [0 times] (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.8ms | GC: 0.3ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.2ms | GC: 0.3ms)
+Completed 200 OK in 34ms (Views: 5.1ms | ActiveRecord: 0.2ms (6 queries, 2 cached) | GC: 0.5ms)
+
+
+Started POST "/tasks" for ::1 at 2026-01-28 11:40:40 +0400
+Processing by TasksController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "date"=>"2026-01-28", "task_type"=>"nice_to_have", "title"=>"10K Steps", "commit"=>"Add"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: TasksController, action: create, request: #<ActionDispatch::Request:0x0000000109087d20>, params: {"authenticity_token"=>"[FILTERED]", "date"=>"2026-01-28", "task_type"=>"nice_to_have", "title"=>"10K Steps", "commit"=>"Add", "controller"=>"tasks", "action"=>"create"} }[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:12:in `create'
+  [1m[36mTask Create (0.8ms)[0m  [1m[32mINSERT INTO "tasks" ("title", "task_type", "date", "completed", "project_id", "created_at", "updated_at") VALUES ('10K Steps', 1, '2026-01-28', 0, NULL, '2026-01-28 07:40:40.272546', '2026-01-28 07:40:40.272546') RETURNING "id" /*action='create',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:12:in `create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='Productivity',controller='tasks'*/[0m
+  ↳ app/controllers/tasks_controller.rb:12:in `create'
+Redirected to http://localhost:3000/daily/2026-01-28
+Completed 302 Found in 30ms (ActiveRecord: 0.9ms (1 query, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/daily/2026-01-28" for ::1 at 2026-01-28 11:40:40 +0400
+Processing by DailyController#index as TURBO_STREAM
+  Parameters: {"date"=>"2026-01-28"}
+  Rendering layout layouts/application.html.erb
+  Rendering daily/index.html.erb within layouts/application
+  [1m[36mTask Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:36
+  [1m[36mTask Load (0.1ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:41
+  Rendered collection of tasks/_task.html.erb [1 times] (Duration: 0.8ms | GC: 0.0ms)
+  [1m[36mCACHE Task Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 0[0m
+  ↳ app/views/daily/index.html.erb:44
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  [1m[36mTask Load (0.0ms)[0m  [1m[34mSELECT "tasks".* FROM "tasks" WHERE "tasks"."date" = '2026-01-28' AND "tasks"."task_type" = 1 ORDER BY "tasks"."created_at" ASC /*action='index',application='Productivity',controller='daily'*/[0m
+  ↳ app/views/daily/index.html.erb:61
+  Rendered collection of tasks/_task.html.erb [1 times] (Duration: 0.4ms | GC: 0.0ms)
+  [1m[36mCACHE Project Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1[0m
+  ↳ app/views/tasks/_form.html.erb:12
+  Rendered tasks/_form.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered daily/index.html.erb within layouts/application (Duration: 4.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.3ms | GC: 0.0ms)
+Completed 200 OK in 34ms (Views: 5.3ms | ActiveRecord: 0.2ms (6 queries, 2 cached) | GC: 0.0ms)
+
+

@@ -1,0 +1,57 @@
+<div class="max-w-2xl mx-auto">
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-2xl font-bold text-gray-900">Projects</h1>
+    <%= link_to "Back to Today", root_path, class: "text-blue-600 hover:text-blue-800 text-sm" %>
+  </div>
+
+  <!-- New Project Form -->
+  <div class="mb-8">
+    <%= form_with url: projects_path, method: :post, class: "space-y-3" do |f| %>
+      <div class="flex gap-2">
+        <%= f.text_field :name,
+            placeholder: "New project name...",
+            class: "flex-grow px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500",
+            required: true %>
+        <%= f.submit "Create",
+            class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer" %>
+      </div>
+      <%= f.text_area :description,
+          placeholder: "Description (optional)",
+          rows: 2,
+          class: "w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" %>
+    <% end %>
+  </div>
+
+  <!-- Projects List -->
+  <div class="space-y-3">
+    <% if @projects.empty? %>
+      <p class="text-gray-500 text-center py-8">No projects yet. Create one above!</p>
+    <% else %>
+      <% @projects.each do |project| %>
+        <div class="p-4 bg-white border border-gray-200 rounded-lg hover:border-gray-300 group">
+          <div class="flex items-start justify-between">
+            <div class="flex-grow">
+              <%= link_to project_path(project), class: "block" do %>
+                <h3 class="font-medium text-gray-900 hover:text-blue-600"><%= project.name %></h3>
+                <% if project.description.present? %>
+                  <p class="text-sm text-gray-500 mt-1"><%= truncate(project.description, length: 100) %></p>
+                <% end %>
+                <p class="text-xs text-gray-400 mt-2">
+                  <%= project.tasks.pending.count %> pending, <%= project.tasks.completed.count %> completed
+                </p>
+              <% end %>
+            </div>
+            <%= button_to project_path(project),
+                method: :delete,
+                class: "p-1 text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity",
+                data: { turbo_confirm: "Delete this project? Tasks will be unlinked but not deleted." } do %>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

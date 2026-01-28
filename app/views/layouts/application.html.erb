@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Productivity" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200">
+      <div class="max-w-2xl mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+          <%= link_to "Productivity", root_path, class: "text-lg font-bold text-gray-900" %>
+          <div class="flex items-center gap-4">
+            <%= link_to "Today", root_path, class: "text-sm #{controller_name == 'daily' ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-gray-900'}" %>
+            <%= link_to "Projects", projects_path, class: "text-sm #{controller_name == 'projects' ? 'text-blue-600 font-medium' : 'text-gray-600 hover:text-gray-900'}" %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <% if notice.present? %>
+      <div class="max-w-2xl mx-auto px-4 mt-4">
+        <div class="p-3 bg-green-50 border border-green-200 text-green-800 rounded-lg text-sm">
+          <%= notice %>
+        </div>
+      </div>
+    <% end %>
+    <% if alert.present? %>
+      <div class="max-w-2xl mx-auto px-4 mt-4">
+        <div class="p-3 bg-red-50 border border-red-200 text-red-800 rounded-lg text-sm">
+          <%= alert %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Main Content -->
+    <main class="px-4 py-8">
+      <%= yield %>
+    </main>
+  </body>
+</html>

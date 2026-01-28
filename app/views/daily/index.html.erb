@@ -1,0 +1,66 @@
+<div class="max-w-2xl mx-auto">
+  <!-- Date Navigation -->
+  <div class="flex items-center justify-between mb-8">
+    <%= link_to daily_date_path(date: @date - 1.day), class: "p-2 hover:bg-gray-100 rounded-lg" do %>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+    <% end %>
+
+    <div class="text-center">
+      <h1 class="text-2xl font-bold text-gray-900">
+        <%= @date == Date.current ? "Today" : @date.strftime("%A") %>
+      </h1>
+      <p class="text-gray-500"><%= @date.strftime("%B %d, %Y") %></p>
+    </div>
+
+    <%= link_to daily_date_path(date: @date + 1.day), class: "p-2 hover:bg-gray-100 rounded-lg" do %>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+    <% end %>
+  </div>
+
+  <% if @date != Date.current %>
+    <div class="text-center mb-6">
+      <%= link_to "Jump to Today", root_path, class: "text-blue-600 hover:text-blue-800 text-sm" %>
+    </div>
+  <% end %>
+
+  <!-- Non-Negotiables Section -->
+  <section class="mb-8">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
+        <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+        Non-Negotiables
+        <span class="text-sm font-normal text-gray-500">(<%= @non_negotiables.count %>/3)</span>
+      </h2>
+    </div>
+
+    <div id="non-negotiables" class="space-y-2 mb-4">
+      <%= render partial: "tasks/task", collection: @non_negotiables, as: :task %>
+    </div>
+
+    <% if @non_negotiables.count < 3 %>
+      <%= render partial: "tasks/form", locals: { date: @date, task_type: "non_negotiable", projects: @projects } %>
+    <% else %>
+      <p class="text-sm text-gray-500 italic">Maximum 3 non-negotiables reached</p>
+    <% end %>
+  </section>
+
+  <!-- Nice-to-Haves Section -->
+  <section>
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
+        <span class="w-3 h-3 bg-blue-500 rounded-full"></span>
+        Nice-to-Haves
+      </h2>
+    </div>
+
+    <div id="nice-to-haves" class="space-y-2 mb-4">
+      <%= render partial: "tasks/task", collection: @nice_to_haves, as: :task %>
+    </div>
+
+    <%= render partial: "tasks/form", locals: { date: @date, task_type: "nice_to_have", projects: @projects } %>
+  </section>
+</div>

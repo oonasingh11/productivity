@@ -1,0 +1,21 @@
+<%= form_with url: tasks_path, method: :post, class: "flex gap-2", data: { turbo_frame: "_top" } do |f| %>
+  <%= f.hidden_field :date, value: date %>
+  <%= f.hidden_field :task_type, value: task_type %>
+
+  <div class="flex-grow">
+    <%= f.text_field :title,
+        placeholder: task_type == "non_negotiable" ? "Add a non-negotiable..." : "Add a nice-to-have...",
+        class: "w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent",
+        required: true %>
+  </div>
+
+  <% if projects.any? %>
+    <%= f.select :project_id,
+        options_for_select(projects.map { |p| [p.name, p.id] }),
+        { include_blank: "No project" },
+        class: "px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" %>
+  <% end %>
+
+  <%= f.submit "Add",
+      class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer" %>
+<% end %>
